@@ -43,7 +43,10 @@ myLib.mkHomeModule {
     # Allowed signers for verifying SSH-signed commits locally. macOS gets
     # this file from the SOPS secret module instead.
     home.file.".ssh/allowed_signers" = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
-      text = "jogi123678@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZ/OtFV1UKFM2V2hkzOFmvPfZOYsHHlFtYLi42yNWBv jogi123678@gmail.com\n";
+      text = ''
+        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINL889VFQi+qR/ESA4YppZn+HsQj1pRduqGR8CR/PIiH Git Signing Key
+        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiCSNS88End8OjMingd/oGFOaT1bgKD1CziRcN+1E7j harshguniya@gmail.com
+      '';
     };
   };
 }

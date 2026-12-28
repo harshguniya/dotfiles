@@ -1,8 +1,8 @@
 keys:
-  - &grax age1pm2kwqydufpguzrka6t06nse3a6w29qh4c682lqdh92geupll3jsrav3fr
+  - &harshguniya age1d73mtmv0ke7d4s3hcvfp8nl3dd7v60lmdxm56t90lekl7vmkgqeswr9j9g
 
 creation_rules:
   - path_regex: (secrets|hosts)/.*\.yaml$
     key_groups:
       - age:
-          - *grax
+          - *harshguniya

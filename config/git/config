@@ -1,7 +1,7 @@
 [user]
-  name = gurjogeshwar
-  email = jogi123678@gmail.com
-  signingkey = ~/.ssh/github
+  name = harshguniya
+  email = harshguniya@gmail.com
+  signingkey = ~/.ssh/key.pub
 
 [commit]
   gpgsign = true

@@ -18,6 +18,9 @@
         path = "${sshDir}/github";
         mode = "0600";
       };
+      github-pub-key = {
+        path = "${sshDir}/github.pub";
+      };
       signing-key = {
         path = "${sshDir}/key";
         mode = "0600";

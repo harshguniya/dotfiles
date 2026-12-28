@@ -1,14 +1,14 @@
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
 [user]
-email = "jogi123678@gmail.com"
-name  = "gurjogeshwar"
+email = "harshguniya@gmail.com"
+name  = "harshguniya"
 
 [signing]
 # Mapped from commit.gpgsign, gpg.format = ssh, and user.signingkey
 backend  = "ssh"
 behavior = "own"
-key      = "~/.ssh/github.pub"
+key      = "~/.ssh/key.pub"
 
 [ui]
 editor = "nvim"
