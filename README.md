@@ -14,7 +14,7 @@ My personal dotfiles managed with Nix flakes, featuring configurations for devel
 - **Bar**: Waybar with custom styling
 - **Terminal**: [Ghostty](https://ghostty.org/)
 - **Hosts**:
-  - `terminator` - NixOS workstation
+  - `leo` - NixOS workstation
 
 ### 🍎 macOS (Darwin)
 

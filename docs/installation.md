@@ -49,9 +49,43 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#coffee
 ### Linux (NixOS)
 
 ```bash
-# Build and switch to the 'terminator' host configuration as root
-sudo nixos-rebuild switch --flake .#terminator
+# Build and switch to the 'leo' host configuration as root
+sudo nixos-rebuild switch --flake .#leo
 ```
+
+#### Fresh install with disko + nixos-anywhere
+
+> **Warning:** this erases both NVMe disks. Confirm in `hosts/leo/disko.nix`
+> that the 512 GB disk is `system` and the 1 TB disk is `home` before running it.
+
+1. Boot the target from the NixOS minimal installer USB.
+2. On the target console, connect networking (Ethernet is automatic; use
+   `nmtui` for Wi-Fi), set a password for the live `nixos` user, and note the IP:
+
+   ```bash
+   passwd
+   ip -brief address
+   ```
+
+3. From this machine, SSH in and identify the disks:
+
+   ```bash
+   ssh nixos@<target-ip>
+   lsblk -o NAME,SIZE,TYPE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
+   ls -l /dev/disk/by-id/ | grep nvme
+   ```
+
+4. Update `device` in `hosts/leo/disko.nix` if needed, make sure the new files
+   are visible to the flake, and run nixos-anywhere (it uses the disko layout
+   from the flake to partition, format, and install):
+
+   ```bash
+   git add -A
+   nix run github:nix-community/nixos-anywhere -- \
+     --flake .#leo \
+     --target-host nixos@<target-ip> \
+     --build-on remote
+   ```
 
 ---
 

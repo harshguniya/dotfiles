@@ -75,10 +75,10 @@ configuration, and shortcuts set in the app.
 ## Linux server
 
 On Linux, `home/rex.nix` enables `services.rex`, a systemd user service named
-`rex`. It starts when the user logs in. `hades` also sets
-`users.users.grax.linger = true`, so its server stays available without an
+`rex`. It starts when the user logs in. `leo` also sets
+`users.users.harsh.linger = true`, so its server stays available without an
 interactive login. On another host, add the same option or run
-`loginctl enable-linger grax` once.
+`loginctl enable-linger harsh` once.
 
 macOS uses the Rex app's own server instead, so the service is off there.
 

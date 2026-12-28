@@ -22,7 +22,7 @@ dotfiles/
 │   ├── lang/              # Language environments (node, rust, go, etc.)
 │   └── shell/             # Shell config (zsh, nushell, starship, etc.)
 ├── hosts/                 # Per-host configurations
-│   ├── terminator/        # NixOS workstation
+│   ├── leo/               # NixOS workstation
 │   └── coffee/            # macOS laptop
 ├── config/                # Raw config files (symlinked into ~/.config)
 ├── pkgs/                  # Custom package derivations

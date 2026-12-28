@@ -42,8 +42,8 @@
   # Keep SOPS secrets enabled so secrets can be added later.
   secrets.sops.enable = true;
 
-  home.username = "grax";
-  home.homeDirectory = "/home/grax";
+  home.username = "harsh";
+  home.homeDirectory = "/home/harsh";
 
   home.packages = [ ];
   home.file = { };

@@ -8,6 +8,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./disko.nix
+    inputs.disko.nixosModules.disko
     ../../modules
   ];
 
@@ -15,7 +17,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "terminator";
+  networking.hostName = "leo";
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -86,9 +88,9 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users = {
     defaultUserShell = pkgs.zsh;
-    users.grax = {
+    users.harsh = {
       isNormalUser = true;
-      description = "grax";
+      description = "harsh";
       # Keep user services (Rex, etc.) running after logout, as in hades.
       linger = true;
       # Password is "7890" (SHA-512 crypt hash). Change with `passwd` or replace this hash.
@@ -104,7 +106,7 @@
     };
   };
 
-  # Allow the wheel group (grax) to use sudo without a password -> full root access.
+  # Allow the wheel group (harsh) to use sudo without a password -> full root access.
   security.sudo.wheelNeedsPassword = false;
 
   programs.zsh.enable = true;

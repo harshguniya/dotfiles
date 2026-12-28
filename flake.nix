@@ -87,10 +87,10 @@
 
       # Define our hosts
       hosts = {
-        terminator = {
+        leo = {
           isNixos = true;
-          hostname = "terminator";
-          username = "grax";
+          hostname = "leo";
+          username = "harsh";
           system = lib.systems.x86_64-linux;
         };
         coffee = {
