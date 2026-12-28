@@ -82,6 +82,10 @@ export PATH="$COMPOSER_HOME/vendor/bin:$PATH"
 
 # Nix
 export NIX_CONFIG="experimental-features = nix-command flakes"
+# This repo uses Git's SHA-256 object format, which Nix/libgit2 cannot read
+# through a Git flake reference. Always point nh at the `path:` flake URL and
+# override any stale NH_FLAKE inherited from an existing graphical session.
+export NH_FLAKE="path:$HOME/dotfiles"
 
 # FZF
 export FZF_DEFAULT_COMMAND='rg --files --no-ignore-vcs --hidden'

@@ -228,9 +228,11 @@ Instead of `nixos-rebuild` or `darwin-rebuild`, use:
 nh os switch -H <hostname> "path:$HOME/dotfiles"
 ```
 
-`NH_FLAKE` is already configured to `path:$HOME/dotfiles`, so `nh os switch`
-works too. Do not pass `.` as the installable: Nix would resolve the SHA-256
-Git repository and fail with `unknown object format 'sha256'`.
+`NH_FLAKE` is already configured to `path:$HOME/dotfiles`, and the zsh
+`exports.zsh` module re-exports it so new shells override a stale value
+inherited from an existing graphical session. Do not pass `.` as the
+installable: Nix would resolve the SHA-256 Git repository and fail with
+`unknown object format 'sha256'`.
 
 ### Home Manager Updates
 Instead of `home-manager switch`, use:
