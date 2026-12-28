@@ -225,14 +225,18 @@ This configuration includes **`nh` (Nix Helper)** for a better CLI experience.
 Instead of `nixos-rebuild` or `darwin-rebuild`, use:
 
 ```bash
-nh os switch . -- --hostname <hostname>
+nh os switch -H <hostname> "path:$HOME/dotfiles"
 ```
+
+`NH_FLAKE` is already configured to `path:$HOME/dotfiles`, so `nh os switch`
+works too. Do not pass `.` as the installable: Nix would resolve the SHA-256
+Git repository and fail with `unknown object format 'sha256'`.
 
 ### Home Manager Updates
 Instead of `home-manager switch`, use:
 
 ```bash
-nh home switch . -- --hostname <username>@<hostname>
+nh home switch -c <username>@<hostname> "path:$HOME/dotfiles"
 ```
 
 ---
@@ -260,6 +264,14 @@ nix build .#darwinConfigurations.coffee.system
 2.  **Shell**: If you switched to Zsh/Nushell, you might need to add them to `/etc/shells` if Nix didn't do it automatically.
 3.  **Secrets**: Re-run the switch command after adding your SSH/Signing keys to your personal `secrets.yaml`.
 4.  **Storage Layout (`leo`)**: `findmnt / /boot /nix /home` should show `/`, `/boot`, and `/nix` on the 512 GB disk (`nvme1n1`) and `/home` on the 1 TB disk (`nvme0n1`). Nix packages live in `/nix/store` on the 512 GB disk.
+5.  **amane Top Bar (`leo`)**: `amane run` only starts the compiled shell; the first boot has no compiled shell yet, so the top bar does not appear until you build it once:
+
+    ```bash
+    amane compile   # first build takes a few minutes
+    amane run
+    ```
+
+    After that, Hyprland's autostart runs `amane run` automatically on each login.
 
 ---
 

@@ -4,7 +4,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("systemctl --user start vicinae.service")
   -- waybar is started by waybar.service (programs.waybar.systemd.enable); don't launch a second copy here.
-  hl.exec_cmd("swayosd-server")
+  -- swayosd-server is started by services.swayosd (home/swayosd.nix); launching
+  -- it here too makes the systemd service restart-loop on the port conflict.
   hl.exec_cmd(
     "wl-clip-persist --clipboard regular --all-mime-type-regex '^(?!x-kde-passwordManagerHint).+'"
   )

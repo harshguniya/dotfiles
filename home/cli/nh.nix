@@ -18,7 +18,9 @@ myLib.mkHomeModule {
         # system NixOS module.
         enable = !pkgs.stdenv.hostPlatform.isDarwin;
       };
-      flake = "${config.home.homeDirectory}/dotfiles";
+      # `path:` avoids Nix/libgit2 trying to parse this repo's SHA-256 Git
+      # object format, which fails with `unknown object format 'sha256'`.
+      flake = "path:${config.home.homeDirectory}/dotfiles";
     };
   };
 }
