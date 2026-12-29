@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use amane::Service;
 
 // every setting and the value it has until changed
-const DEFAULTS: [(&str, &str); 78] = [
+const DEFAULTS: [(&str, &str); 79] = [
     // appearance
     ("blur_strength", "1"),
     ("reduce_transparency", "false"),
@@ -36,7 +36,6 @@ const DEFAULTS: [(&str, &str); 78] = [
     ("bar_memory", "false"),
     ("bar_bluetooth", "true"),
     ("bar_wifi", "true"),
-    ("bar_spotlight", "true"),
     ("bar_control_center", "true"),
     ("bar_notif_badge", "true"),
     ("bar_tray", "true"),
@@ -55,6 +54,7 @@ const DEFAULTS: [(&str, &str); 78] = [
     ("command_wallpapers", "true"),
     ("command_converter", "true"),
     ("command_pomodoro", "true"),
+    ("command_mixer", "true"),
     // wallpaper
     ("wallpaper_folder", "~/Pictures/Wallpapers"),
     ("wallpaper_transition", "circle"),
@@ -90,6 +90,7 @@ const DEFAULTS: [(&str, &str); 78] = [
     ("integration_gtk", "false"),
     ("integration_terminal", "false"),
     ("integration_tmux", "false"),
+    ("integration_neovim", "false"),
     ("integration_vesktop", "false"),
     ("integration_spotify", "false"),
     ("integration_btop", "false"),

@@ -1,11 +1,15 @@
+mod app_icon;
 mod bar;
 mod clock;
 mod converter;
+mod devices;
 mod floating;
 mod fonts;
+mod glass;
 mod integrations;
 mod liquid;
 mod lock_screen;
+mod mixer;
 mod motion;
 mod overlay;
 mod pomodoro;
@@ -18,6 +22,7 @@ mod wallpaper;
 
 use amane::{App, Apps, Notifications, Service};
 
+use devices::Devices;
 use integrations::Export;
 use lock_screen::Logind;
 use wallpaper::{Shuffle, Wallpaper};
@@ -37,6 +42,9 @@ fn main() {
 
     // listens for logind asking to lock, like `loginctl lock-session` from the power menu
     drop(Logind::read());
+
+    // notifies when a usb device like a mouse or keyboard is plugged in or pulled out
+    drop(Devices::read());
 
     // writes the theme out to the programs turned on under integrations
     drop(Export::read());
@@ -61,6 +69,7 @@ fn main() {
         .ipc("lock", lock_screen::ipc)
         .ipc("wallpaper", wallpaper::picker::ipc)
         .ipc("converter", converter::ipc)
+        .ipc("mixer", mixer::ipc)
         .ipc("record", recorder::ipc)
         .run();
 }

@@ -46,6 +46,9 @@
       url = "github:MystiaFin/amane";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Strata's flake carries the Home Manager module; the package itself is
+    # built from the official prebuilt release in pkgs/strata.nix.
+    strata.url = "github:lgse/strata";
     vicinae.url = "github:vicinaehq/vicinae";
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";

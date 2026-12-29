@@ -26,7 +26,6 @@ const WIFI_4: &str = "󰤨";
 const BT_ON: &str = "󰂯";
 const BT_CONNECTED: &str = "󰂱";
 const BT_OFF: &str = "󰂲";
-const SEARCH_ICON: &str = "󰍉";
 const CONTROL_CENTER_ICON: &str = "󰕮";
 const RECORDING_DOT: &str = "\u{f0765}";
 
@@ -56,7 +55,6 @@ pub fn view(theme: &Theme, width: f32) -> Row {
     let show_memory = settings.flag("bar_memory");
     let show_bluetooth = settings.flag("bar_bluetooth");
     let show_wifi = settings.flag("bar_wifi");
-    let show_spotlight = settings.flag("bar_spotlight");
     let show_cc = settings.flag("bar_control_center");
     let show_clock = settings.flag("bar_clock");
     let show_badge = settings.flag("bar_notif_badge");
@@ -94,12 +92,6 @@ pub fn view(theme: &Theme, width: f32) -> Row {
 
     if show_wifi {
         items.push(Box::new(wifi(theme)));
-    }
-
-    if show_spotlight {
-        items.push(Box::new(icon_button(SEARCH_ICON, 15.0, theme.text, |_| {
-            crate::overlay::launcher::toggle();
-        })));
     }
 
     if show_cc {

@@ -17,7 +17,6 @@ bar_battery=true
 bar_memory=false
 bar_bluetooth=true
 bar_wifi=true
-bar_spotlight=true
 bar_control_center=true
 bar_notif_badge=true
 bar_tray=true

@@ -91,30 +91,9 @@ pub fn view(monitor: &Monitor) -> LayerWindow {
     ]);
 
     let background: Rectangle = if transparent {
-        // lickintosh-style translucent glass menu bar with a hairline edge
-        let fill = if theme.light {
-            theme::with_opacity(theme.background, 0.58)
-        } else {
-            theme::with_opacity(theme.background, 0.48)
-        };
-
-        let hairline = if theme.light {
-            Color::rgba(0x00, 0x00, 0x00, 20)
-        } else {
-            Color::rgba(0xff, 0xff, 0xff, 20)
-        };
-
-        let line_y = if bottom { 0.0 } else { height - 1.0 };
-
-        Stack::new(children![
-            Rectangle::new().width(Parent).height(height).fill(fill),
-            Rectangle::new()
-                .width(Parent)
-                .height(1.0)
-                .fill(hairline)
-                .translate(0.0, line_y),
-        ])
-        .into_wrapper(height)
+        // lickintosh-style liquid glass menu bar: compositor blur behind the
+        // layer, then the shader's frosted fill, moving refraction and rim
+        crate::glass::view(&theme, height, bottom)
     } else {
         // classic rounded-corner opaque bar
         let rounded = Rectangle::new()
@@ -159,9 +138,11 @@ pub fn view(monitor: &Monitor) -> LayerWindow {
     LayerWindow::new()
         .width(Full)
         .height(window_height)
-        .anchor_vertical(edge)
+        .align_vertical(edge)
         .layer(Layer::Top)
         .space(space)
+        // Hyprland blurs this layer behind the glass; see config/hypr/windows.lua
+        .namespace("amane-bar")
         .child(
             Rectangle::new()
                 .width(Parent)
@@ -178,14 +159,4 @@ pub fn view(monitor: &Monitor) -> LayerWindow {
                         .child(bar),
                 ),
         )
-}
-
-trait IntoWrapper {
-    fn into_wrapper(self, height: f32) -> Rectangle;
-}
-
-impl IntoWrapper for Stack {
-    fn into_wrapper(self, height: f32) -> Rectangle {
-        Rectangle::new().width(Parent).height(height).child(self)
-    }
 }

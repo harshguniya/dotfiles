@@ -3,7 +3,8 @@
 --------------------
 
 local terminal = "ghostty"
-local fileManager = "thunar"
+local fileManager = "strata"
+local backupFileManager = "maia"
 local browser = "google-chrome"
 local music = "spotify"
 local passwordManager = "1password"
@@ -13,6 +14,7 @@ local webapp = "google-chrome --new-window --ozone-platform=wayland --app="
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd(backupFileManager))
 hl.bind("SUPER + B", hl.dsp.exec_cmd(browser))
 hl.bind("SUPER + M", hl.dsp.exec_cmd(music))
 hl.bind("SUPER + N", hl.dsp.exec_cmd(terminal .. " -e nvim"))
@@ -26,7 +28,15 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd("quickmenu"))
 hl.bind("SUPER + SHIFT + SPACE", hl.dsp.exec_cmd("hyprfocus-toggle"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("pkill waybar || waybar"))
 
-hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
+-- amane owns the session lock screen and listens to logind; do not run hyprlock
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("amane ipc call lock"))
+
+-- amane/suzuha tools that sit beside Vicinae's launcher
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("amane ipc call wallpaper toggle"))
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("amane ipc call mixer"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("amane ipc call converter"))
+hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("amane ipc call record"))
+hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("amane ipc call launcher showTmux"))
 hl.bind("ALT + F4", hl.dsp.exec_cmd("powermenu"))
 
 hl.bind("SUPER + A", hl.dsp.exec_cmd(webapp .. "https://chatgpt.com"))

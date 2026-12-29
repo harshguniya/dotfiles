@@ -108,7 +108,7 @@ const PAGES: [(Page, &str, &str, &str); 11] = [
         Page::Wallpaper,
         "󰸉",
         "Wallpaper",
-        "Choose the source directory, transitions, shuffle, and palette behavior.",
+        "Choose the source directory, transitions, and shuffle behavior.",
     ),
     (
         Page::Bar,

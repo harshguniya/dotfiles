@@ -28,8 +28,8 @@ pub fn build(page: &mut Page) {
     switch::add(
         page,
         "bar_transparent",
-        "Translucent glass bar",
-        "Float a macOS-style translucent bar with a subtle edge hairline",
+        "Liquid glass bar",
+        "Float a macOS-style frosted bar with compositor blur, soft liquid reflections and a bright edge",
     );
 
     switch::add(
@@ -73,7 +73,6 @@ pub fn build(page: &mut Page) {
     switch::add(page, "bar_memory", "Memory", "Show memory usage ring");
     switch::add(page, "bar_bluetooth", "Bluetooth", "Show Bluetooth quick toggle icon");
     switch::add(page, "bar_wifi", "Wi-Fi", "Show live Wi-Fi / network signal icon");
-    switch::add(page, "bar_spotlight", "Spotlight search", "Show launcher search button");
     switch::add(page, "bar_control_center", "Control Center", "Show Control Center button");
     switch::add(page, "bar_clock", "Clock and date", "Show time and date in the bar");
     switch::add(
