@@ -68,6 +68,7 @@
               content = {
                 type = "filesystem";
                 format = "btrfs";
+                extraArgs = [ "-f" ];
                 mountpoint = "/home";
                 mountOptions = [ "compress=zstd" "noatime" ];
               };

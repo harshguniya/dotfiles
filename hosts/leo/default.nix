@@ -11,6 +11,8 @@
     ./disko.nix
     inputs.disko.nixosModules.disko
     ../../modules
+    # ASUS TUF Gaming A17 FA706IHRB (AMD Renoir + NVIDIA TU117M) hardware support.
+    inputs.nixos-hardware.nixosModules.asus-fa706ic
     inputs.ncro.nixosModules.ncro
   ];
 
@@ -39,13 +41,11 @@
     openFirewall = true;
   };
 
-  # Enable the X11 windowing system (also used by SDDM / Plasma fallback).
+  # Enable the X11 windowing system (used by SDDM).
   services.xserver.enable = true;
 
-  # KDE Plasma is kept installed and configured as a fallback session.
-  # Hyprland is set as the default session by modules.nixos.desktop.hyprland.
+  # Hyprland-only session (default set by modules.nixos.desktop.hyprland).
   services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -101,9 +101,6 @@
         "wheel"
         "docker"
       ];
-      packages = with pkgs; [
-        kdePackages.kate
-      ];
     };
   };
 
@@ -112,8 +109,12 @@
 
   programs.zsh.enable = true;
 
-  # Disable automatic login for security (recommended for servers)
-  services.displayManager.autoLogin.enable = false;
+  # Auto-login to Hyprland so amane immediately takes over with its lock screen.
+  # Logging out still returns to SDDM (relogin defaults to false).
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "harsh";
+  };
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -143,6 +144,8 @@
     nixos = {
       docker.enable = true;
       fonts.enable = true;
+      gaming.enable = true;
+      nvidia.enable = true;
       nix.enable = true;
       nixld.enable = true;
       desktop.hyprland.enable = true;
