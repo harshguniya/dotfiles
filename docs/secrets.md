@@ -17,7 +17,19 @@ The secrets configuration is modular and portable:
 
 ## 2. Generate or Use an `age` keypair
 
-### Option A: Use your existing SSH key (Recommended)
+This repository currently uses a single dedicated `age` identity named
+`&harshguniya` in `.sops.yaml`:
+
+```yaml
+keys:
+  - &harshguniya age1dxjgkrqkg9jpgr66qz3t5ts5s38au3guwk6dd46xm2uzxm08w5ssnnrq8t
+```
+
+There is intentionally no separate `harshguniya-leo` recipient. The matching
+private key lives at `~/.config/sops/age/keys.txt` on each machine that needs
+to decrypt `secrets/secrets.yaml`.
+
+### Option A: Use your existing SSH key (Alternative)
 SOPS natively supports using standard SSH public keys (like `ssh-ed25519` or `ssh-rsa`) as `age` recipients. If you already use an SSH key, you can simply put its public key in `.sops.yaml` without generating a separate age keypair.
 When decrypting, SOPS will automatically try to use `~/.ssh/id_ed25519` or `~/.ssh/id_rsa` by default.
 
@@ -46,7 +58,7 @@ age-keygen -y ~/.config/sops/age/keys.txt
 
 If you are forking or using this config, you must replace the encryption recipients with your own public key:
 
-1. **Update `.sops.yaml`**: Replace the public key under `&grax` (or rename it) with your own public key generated in step 2 (or your SSH public key).
+1. **Update `.sops.yaml`**: Replace the public key under `&harshguniya` (or rename it) with your own public key generated in step 2 (or your SSH public key).
 2. **Create your secrets file**:
    ```bash
    # Create a new secrets file
@@ -75,11 +87,13 @@ sops rotate -i secrets/secrets.yaml
 
 ---
 
-## 5. Host-Specific Secrets (Advanced)
+## 5. Host-Specific Secrets (Planned)
 
-To prevent one compromised machine from accessing secrets for all other machines, we use host-specific encryption.
+The current `.sops.yaml` uses one `&harshguniya` recipient for all secrets. The
+longer-term plan is to add per-host encryption so one compromised machine
+cannot decrypt secrets for every other machine.
 
-In `.sops.yaml`, we define:
+The planned `.sops.yaml` structure is:
 
 - `&users`: Personal keys for humans (can decrypt everything).
 - `&hosts`: Machine-specific keys (derived from SSH host keys).

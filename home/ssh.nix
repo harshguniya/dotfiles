@@ -44,8 +44,8 @@ myLib.mkHomeModule {
     # this file from the SOPS secret module instead.
     home.file.".ssh/allowed_signers" = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
       text = ''
-        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINL889VFQi+qR/ESA4YppZn+HsQj1pRduqGR8CR/PIiH Git Signing Key
-        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiCSNS88End8OjMingd/oGFOaT1bgKD1CziRcN+1E7j harshguniya@gmail.com
+        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7VGnUlbWWWpw5Q1PS7ZZFM+eeiq69U47CxSLPI1TQC Git Signing Key
+        * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINQ7KE7PR3MUSO2XhlQJdqq5vh6p2hDpPZVQLMN4cQ05 harshguniya@gmail.com
       '';
     };
   };

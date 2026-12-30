@@ -1,5 +1,5 @@
 keys:
-  - &harshguniya age1d73mtmv0ke7d4s3hcvfp8nl3dd7v60lmdxm56t90lekl7vmkgqeswr9j9g
+  - &harshguniya age1dxjgkrqkg9jpgr66qz3t5ts5s38au3guwk6dd46xm2uzxm08w5ssnnrq8t
 
 creation_rules:
   - path_regex: (secrets|hosts)/.*\.yaml$

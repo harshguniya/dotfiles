@@ -26,7 +26,7 @@ Refactor the global config to support key groups:
 ```yaml
 keys:
   - &users:
-    - &grax age1... # Master key (can decrypt everything)
+    - &harshguniya age1... # Master key (can decrypt everything)
   - &hosts:
     - &atlas age1...
     - &coffee age1...
@@ -35,11 +35,11 @@ keys:
 creation_rules:
   # Host-specific rules
   - path_regex: hosts/atlas/.*\.yaml$
-    key_groups: [{ age: [*grax, *atlas] }]
+    key_groups: [{ age: [*harshguniya, *atlas] }]
 
   # Shared secrets (all machines)
   - path_regex: secrets/.*\.yaml$
-    key_groups: [{ age: [*grax, *atlas, *coffee, *hades] }]
+    key_groups: [{ age: [*harshguniya, *atlas, *coffee, *hades] }]
 ```
 
 ---
@@ -61,7 +61,7 @@ Update the `sops.defaultSopsFile` in each host's secret module to point to their
 
 ## Phase 3: Hardware Security (Future)
 
-**Goal**: Move the master user key (`&grax`) to a hardware security module (YubiKey).
+**Goal**: Move the master user key (`&harshguniya`) to a hardware security module (YubiKey).
 
 - **Tool**: `age-plugin-yubikey`
 - **Benefit**: Even if your laptop is compromised, the master secrets cannot be decrypted without the physical YubiKey being plugged in and a PIN being entered.
