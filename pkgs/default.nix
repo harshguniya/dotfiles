@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   gitprompt = pkgs.callPackage ./gitprompt.nix { };
   glb-preview = pkgs.callPackage ./glb-preview.nix { };
+  hex-bin = pkgs.callPackage ./hex-bin.nix { hexSrc = inputs.hex; };
   leaf = pkgs.callPackage ./leaf.nix { };
   maia = pkgs.callPackage ./maia.nix { };
   ncro = pkgs.callPackage ./ncro.nix { };

@@ -11,6 +11,7 @@
     ./disko.nix
     inputs.disko.nixosModules.disko
     ../../modules
+    inputs.hex.nixosModules.hex
     # ASUS TUF Gaming A17 FA706IHRB (AMD Renoir + NVIDIA TU117M) hardware support.
     inputs.nixos-hardware.nixosModules.asus-fa706ic
     inputs.ncro.nixosModules.ncro
@@ -118,6 +119,13 @@
 
   # Install firefox.
   programs.firefox.enable = true;
+
+  # Local voice dictation (github:anomalyco/hex), using the official prebuilt
+  # release so the system switch does not compile Hex from source.
+  programs.hex = {
+    enable = true;
+    package = pkgs.hex-bin;
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

@@ -176,3 +176,7 @@ hl.bind("SUPER + CTRL + PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
 
 -- Color picker
 hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("hyprpicker -a"))
+
+-- Hex voice dictation (Right Ctrl: hold to talk, double-tap to lock, tap again to finish)
+-- Uses Hex's native GlobalShortcuts portal action so Hex handles hold + double_tap_lock.
+hl.bind("Control_R", hl.dsp.global("anomaly.hex:dictation"), { non_consuming = true })
