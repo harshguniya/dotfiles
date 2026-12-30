@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "artcraft": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798538790,
+        "narHash": "sha256-7iTCvxrQ/WPKMmQH7OU3cJFBVJerXV4e5oCk74xOazQ=",
+        "owner": "Devitek",
+        "repo": "artcraft-nixos",
+        "rev": "962e58b8b79d578733c602405d4dd9bc68a91c1e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Devitek",
+        "repo": "artcraft-nixos",
+        "type": "github"
+      }
+    },
     "bdwgc": {
       "flake": false,
       "locked": {
@@ -869,6 +889,7 @@
     "root": {
       "inputs": {
         "amane": "amane",
+        "artcraft": "artcraft",
         "betterfox": "betterfox",
         "coffee": "coffee",
         "determinate": "determinate",

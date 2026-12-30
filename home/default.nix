@@ -19,6 +19,7 @@
     ./swaync.nix
     ./swayosd.nix
     ./amane.nix
+    ./artcraft.nix
     ./file-managers.nix
     ./aerospace.nix
     ./mpv.nix

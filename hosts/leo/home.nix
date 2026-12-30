@@ -36,6 +36,36 @@
     waybar.enable = false;
     swaync.enable = false;
     swayosd.enable = false;
+    artcraft = {
+      enable = true;
+      studio.enable = true;
+      launcher.enable = true;
+      products = {
+        anicraft.enable = false;
+        boxcraft.enable = false; # no Linux release yet
+        cadcraft.enable = false;
+        craft-anything.enable = false;
+        deckcraft.enable = false;
+        designcraft.enable = false;
+        effectcraft.enable = false;
+        figcraft.enable = false;
+        filmcraft.enable = false;
+        gridcraft.enable = false;
+        lightcraft.enable = false;
+        loopcraft.enable = false; # no Linux release yet
+        mailcraft.enable = false;
+        materialcraft.enable = false;
+        notecraft.enable = false; # no Linux release yet
+        pdfcraft.enable = false;
+        photocraft.enable = false;
+        solidcraft.enable = false;
+        soundcraft.enable = false;
+        stencilcraft.enable = false;
+        texturecraft.enable = false;
+        vectorcraft.enable = false;
+        wordcraft.enable = false;
+      };
+    };
     fileManagers.enable = true;
   };
   media.spicetify.enable = true;

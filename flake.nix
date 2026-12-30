@@ -54,6 +54,12 @@
       url = "github:manic-systems/ncro";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Upstream-maintained packaging for the core Craft App Suite apps.
+    # Studio, Launcher, and apps not yet carried by upstream stay in ./pkgs.
+    artcraft = {
+      url = "github:Devitek/artcraft-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Strata's flake carries the Home Manager module; the package itself is
     # built from the official prebuilt release in pkgs/strata.nix.
     strata.url = "github:lgse/strata";

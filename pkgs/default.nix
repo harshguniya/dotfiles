@@ -1,5 +1,8 @@
 { pkgs, inputs, ... }:
 {
+  artcraft = pkgs.callPackage ./artcraft.nix { };
+  artcraft-extras = import ./artcraft-extras.nix { inherit pkgs; };
+  artcraft-launcher = pkgs.callPackage ./artcraft-launcher.nix { };
   gitprompt = pkgs.callPackage ./gitprompt.nix { };
   glb-preview = pkgs.callPackage ./glb-preview.nix { };
   hex-bin = pkgs.callPackage ./hex-bin.nix { hexSrc = inputs.hex; };
