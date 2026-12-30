@@ -7,7 +7,17 @@
 {
   imports = [
     ../../home
+    ./secrets
   ];
+
+  lang = {
+    go.enable = true;
+    rust.enable = true;
+    node.enable = true;
+    python.enable = true;
+    lua.enable = true;
+    android.enable = true;
+  };
 
   versionControl.git.enable = true;
   cli = {
@@ -25,9 +35,10 @@
     };
     waybar.enable = false;
     swaync.enable = false;
-    swayosd.enable = true;
+    swayosd.enable = false;
     fileManagers.enable = true;
   };
+  media.spicetify.enable = true;
   network = {
     impala.enable = true;
     bluetui.enable = true;
@@ -49,8 +60,15 @@
   home.username = "harsh";
   home.homeDirectory = "/home/harsh";
 
-  home.packages = [ ];
-  home.file = { };
+  home.packages = with pkgs; [
+    rayburst
+  ];
+  home.file = {
+    ".steam/root/compatibilitytools.d/Proton-CachyOS".source = pkgs.proton-cachyos-bin.steamcompattool;
+  };
+
+  xdg.configFile."heroic/tools/proton/Proton-CachyOS".source =
+    pkgs.proton-cachyos-bin.steamcompattool;
 
   home.customDirs = [
     ".config/sops/age"
@@ -59,6 +77,7 @@
     "personal/obsidian"
     "personal/projects"
     "personal/playground"
+    "Pictures/wallpapers"
     "workspace"
     "workspace/docs"
   ];
