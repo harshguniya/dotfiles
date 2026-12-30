@@ -1,8 +1,9 @@
 mod active_window;
 mod center;
+mod global_menu;
 mod motion;
 mod notch;
-mod pill;
+pub mod pill;
 mod reveal;
 mod ring;
 mod star;

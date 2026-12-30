@@ -131,6 +131,13 @@ hl.layer_rule({
   ignore_alpha = 0,
 })
 
+hl.layer_rule({
+  match = { namespace = "^(amane-dock|amane-osd|amane-switcher)$" },
+  name = "amane-overlays-blur",
+  blur = true,
+  ignore_alpha = 0,
+})
+
 -- vicinae
 hl.layer_rule({
   match = { namespace = "vicinae" },

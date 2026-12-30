@@ -4,8 +4,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("systemctl --user start vicinae.service")
   -- waybar is started by waybar.service (programs.waybar.systemd.enable); don't launch a second copy here.
-  -- swayosd-server is started by services.swayosd (home/swayosd.nix); launching
-  -- it here too makes the systemd service restart-loop on the port conflict.
+  hl.exec_cmd("hyprctl setcursor macOS 24")
   hl.exec_cmd(
     "wl-clip-persist --clipboard regular --all-mime-type-regex '^(?!x-kde-passwordManagerHint).+'"
   )
@@ -16,8 +15,12 @@ hl.on("hyprland.start", function()
   -- desktop.amane.autostart is enabled, and symlinks this shell's source to
   -- dotfiles/config/amane. Left off by default because amane draws its own
   -- bar and notification daemon, which would sit on top of waybar and swaync.
-  -- `amane run` only starts the last `amane compile`.
+  -- `amane run` only starts the last `amane compile`, so compile automatically
+  -- on first boot when the cached binary does not exist yet. Lock immediately
+  -- once amane's IPC socket is up so auto-login shows the amane lock screen.
   if os.getenv("AMANE_AUTOSTART") == "1" then
-    hl.exec_cmd("amane run")
+    hl.exec_cmd(
+      [[sh -c 'bin="${XDG_CACHE_HOME:-$HOME/.cache}/amane/amane-shell"; if [ ! -x "$bin" ]; then amane compile; fi || exit 1; (i=0; while [ "$i" -lt 75 ]; do [ "$(amane ipc call lock 2>/dev/null)" = "ok" ] && exit 0; sleep 0.2; i=$((i + 1)); done) & exec amane run']]
+    )
   end
 end)

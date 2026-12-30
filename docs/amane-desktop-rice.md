@@ -26,12 +26,12 @@ code reference because it uses the same `amane` framework.
 | --- | --- | --- |
 | Liquid-glass topbar | `config/amane/shaders/glass.wgsl`, `config/amane/src/glass.rs`, `config/amane/src/bar.rs` | Frosted bar shader over Hyprland layer blur (`amane-bar-blur`) |
 | Spotlight removed | `config/amane/src/bar/system.rs`, `settings/`, `config/amane/settings` | No bar Spotlight icon; Vicinae is the launcher |
-| Suzuha features | `config/amane/src/{mixer,devices,...}` | Per-app mixer, USB notifications, Neovim palette, oklch helpers |
+| Suzuha features | `config/amane/src/{mixer,devices,dock,desktop_icons,tray,osd,switcher,wallpaper/video,...}` | Per-app mixer, USB notifications, Neovim palette, dock, desktop icons, tray, glass OSD, switcher, video wallpapers |
 | Wallpaper/lock ownership | `config/hypr/{autostart.lua,hypridle.conf,keybindings.lua}`, `config/swaync/config.json` | amane owns wallpaper and lock; hyprpaper/hyprlock removed |
 | File managers | `home/file-managers.nix`, `pkgs/strata.nix`, `pkgs/maia.nix` | Strata (default + portal + FileManager1) and Maia (secondary) |
 | Neovim palette | `config/nvim/lua/kiyo/utils/amane.lua`, `plugins/colorscheme.lua` | Opt-in Catppuccin palette from amane wallpaper colors |
 | amane upgrade | `flake.nix`, `flake.lock`, `home/amane.nix` | amane input moved to 0.1.3; module cleaned up |
-| NixOS services | `modules/nixos/desktop/hyprland.nix`, `modules/nixos/nix.nix` | GVfs enabled, Strata cache substituter added |
+| NixOS services | `modules/nixos/desktop/hyprland.nix`, `modules/nixos/nix.nix` | GVfs enabled, all binary caches routed through ncro (including Strata) |
 
 ## 1. Liquid-glass top bar
 
@@ -300,9 +300,10 @@ absolute `Exec=`), icon and metainfo. It is installed via
 - `modules/nixos/desktop/hyprland.nix` enables `services.gvfs.enable = true`,
   which supplies trash, recent files and network/SFTP/SMB mounts for Strata,
   GTK and portal file dialogs. `services.udisks2` is already enabled on `leo`.
-- `modules/nixos/nix.nix` adds `https://strata.cachix.org` and its public key
-  as extra substituter/key so Strata source builds (if ever needed) can use
-  the cache.
+- `modules/nixos/nix.nix` configures `services.ncro` to proxy and route all
+  configured caches (cache.nixos.org, nix-community, Hyprland, numtide,
+  Vicinae, Strata and lantian/CachyOS) through one local substituter, with
+  matching upstream public keys and `cache.nixos.org` as fallback.
 - `home/thunar.nix` (dead Thunar module) was deleted so there is no stale file
   manager configuration.
 
@@ -323,10 +324,11 @@ The flake input `amane` was bumped from 0.1.2 to `0.1.3`
   `pkg-config`-free runtime tool list: `imagemagick`, `curl`, and optional
   `cava`, `ffmpeg`, `pulseaudio`, `wf-recorder`, `libnotify`, `pipewire`,
   `dconf`.
-- `swayosd` stays enabled on `leo` because the Hyprland keybindings use
-  `swayosd-client` for volume/brightness OSD; amane has no equivalent OSD.
-  `waybar` and `swaync` stay disabled, and `home/amane.nix` emits warnings if
-  amane autostart is enabled while they are on.
+- `swayosd` is disabled on `leo`: amane's own glass OSD (`src/osd.rs`) reacts
+  to PipeWire volume/mute changes and `brightnessctl`/battery/Bluetooth events.
+  The Hyprland media keys now use `wpctl`/`brightnessctl` directly. `waybar`
+  and `swaync` stay disabled, and `home/amane.nix` emits warnings if amane
+  autostart is enabled while they are on.
 - Deprecated `anchor_vertical`/`anchor_horizontal` calls were replaced with
   `align_vertical`/`align_horizontal`; the now-unused `launcher::toggle` was
   removed (IPC handles toggling).
@@ -384,21 +386,24 @@ or open a fresh session.
 
 - **Quickshell/QML and Hyprland plugin are not used.** lickintosh's capture
   plugin (image of what is behind a window), water-glass physics, title bars,
-  desktop icon grid, dock, video wallpapers, AI assistant and macOS global menu
-  are not part of amane's widget set. The liquid glass here uses Hyprland's
-  layer blur plus an in-shell WGSL shader instead.
+  license screen and AI assistant are not part of amane's widget set. The dock,
+  desktop icon grid, live/video wallpapers, window switcher, StatusNotifier
+  tray and glass OSD are implemented in `config/amane/src`. The liquid glass
+  here uses Hyprland's layer blur plus an in-shell WGSL shader instead.
 - **Spotlight is intentionally omitted** in favour of Vicinae. amane's own
   launcher remains for commands/tmux; it is not bound to the Spotlight slot.
-- **Mac-style single menu bar only.** There is no global application menu
-  (File/Edit/View…) because amane has no AT-SPI menu bridge; the bar shows the
-  active window title/app instead.
+- **Mac-style single menu bar only.** The bar shows the active window
+  title/app; `bar_global_menu` adds a macOS-style File/Edit/View/Window/Settings
+  strip with fixed actions, but there is no true per-app AT-SPI global menu
+  bridge.
 - **Previews are per-app.** There is no system-wide Quick Look daemon; Strata
   and Maia each provide in-app previews (Space/F3), and GTK/portal apps use
   Strata's file chooser for open/save dialogs.
 - **No generated icon theme.** Papirus/Amandine generation from suzuha is not
   enabled; see above.
-- **SwayOSD stays.** amane has no volume/brightness OSD, only the utility
-  slider, so `swayosd` remains enabled and bound to the media/function keys.
+- **SwayOSD is disabled.** amane's glass OSD handles volume, brightness,
+  battery, Bluetooth and toggle messages, so the media/function keys drive
+  `wpctl`/`brightnessctl` directly in `config/hypr/keybindings.lua`.
 - **Linux only file managers.** Strata and Maia are gated to Linux; the
   macOS `coffee` host does not install them.
 - **Lock screen recovery.** As with suzuha: if amane crashes while the session

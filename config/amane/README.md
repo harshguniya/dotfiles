@@ -28,9 +28,10 @@ desktop = {
 `home/amane.nix` installs the amane CLI (which carries its own Rust toolchain
 and link paths for `amane compile`), plus runtime helpers (`imagemagick`,
 `curl`, and optional `cava`, `ffmpeg`, `pulseaudio`, `wf-recorder`,
-`libnotify`, `pipewire`, `dconf`). It also emits warnings if autostart is on
-while waybar or swaync is still enabled. `swayosd` is deliberately kept for
-the volume/brightness OSD because amane has no equivalent OSD.
+`libnotify`, `pipewire`, `dconf`, `hyprsunset`, `mpvpaper`, `playerctl`). It
+also emits warnings if autostart is on while waybar or swaync is still
+enabled. amane's own glass OSD handles volume, brightness, battery and
+Bluetooth feedback, so `swayosd` is disabled on `leo`.
 
 After a Nix rebuild, in a session:
 
@@ -99,6 +100,16 @@ widgets and settings window, these suzuha features were added back:
   it also watches for palette updates.
 - `src/app_icon.rs`, `src/theme/oklch.rs`, and the launcher's **Mixer**
   command.
+- **Dock, desktop icons, tray and OSD** (`src/dock.rs`,
+  `src/desktop_icons.rs`, `src/tray.rs`, `src/osd.rs`): an auto-hiding dock
+  with pinned apps and open-window indicators (`dock_enabled=true`,
+  toggleable with `SUPER + ALT + D`), desktop icons for `~/Desktop`,
+  StatusNotifier tray items in the bar, and the glass OSD for
+  volume/mic/brightness/battery/Bluetooth plus toggle messages. Video
+  wallpapers are supported through `mpvpaper` (`src/wallpaper/video.rs`), and
+  `src/switcher.rs` provides the `ALT + Tab` window switcher. The
+  `bar_global_menu` setting shows a macOS-style File/Edit/View/Window/Settings
+  strip in the bar.
 
 ### Lock screen and wallpaper ownership
 
@@ -123,6 +134,7 @@ bindings added in `config/hypr/keybindings.lua`:
 | Shortcut | Action |
 | --- | --- |
 | `ALT + SPACE` | Toggle Vicinae |
+| `SUPER + V` | Vicinae clipboard history |
 | `SUPER + E` | Strata file manager |
 | `SUPER + SHIFT + E` | Maia file manager |
 | `SUPER + SHIFT + L` | Lock with amane |
@@ -131,10 +143,16 @@ bindings added in `config/hypr/keybindings.lua`:
 | `SUPER + SHIFT + C` | Converter |
 | `SUPER + SHIFT + R` | Start/stop recording |
 | `SUPER + SHIFT + P` | amane launcher in tmux project mode |
+| `ALT + Tab` / `ALT + SHIFT + Tab` | amane window switcher |
+| `SUPER + ALT + D` | Toggle the amane dock |
+| `SUPER + ALT + G` | Toggle game mode |
+| `SUPER + ALT + A` | Keep awake toggle |
+| `SUPER + ALT + N` | Night Shift toggle |
 
 IPC targets (see `src/main.rs`): `launcher` (`toggle`, `show`, `hide`,
 `showTmux`), `utility`, `control`, `settings`, `lock`, `wallpaper`
-(`toggle`, `show`, `hide`), `converter`, `mixer`, `record`.
+(`toggle`, `show`, `hide`), `converter`, `mixer`, `record`, `dock`,
+`switcher`, `osd`, `toggle`, `timer`.
 
 ## File managers and macOS-like previews
 
@@ -208,13 +226,17 @@ Four families are required (installed by `modules/nixos/fonts.nix`):
 - lickintosh's Quickshell/QML shell and Hyprland capture/titlebar plugin are
   not used directly; amane is a Rust Wayland layer-shell shell. Features were
   reimplemented with amane's APIs and Hyprland layer rules.
-- No license/dock/desktop-icon grid, AI assistant, video wallpapers, or
-  hyprland-plugin water physics; these are outside amane's current widget set.
+- No license screen, AI assistant, capture/titlebar plugin, or Hyprland-plugin
+  water physics; those are outside amane's current widget set. The dock,
+  desktop-icon grid, live/video wallpapers, window switcher, tray, glass OSD
+  and a macOS-style menu strip are implemented in `config/amane/src`.
 - Spotlight is intentionally omitted in favour of Vicinae.
-- amane has no system tray/StatusNotifier implementation; its tray setting
-  is the notification/Wi-Fi/Bluetooth glyph set in the bar.
-- Waybar/swaync remain disabled on `leo`; swayosd remains enabled for the
-  keyboard-triggered volume/brightness OSD.
+- The tray reads StatusNotifier items from
+  `org.kde.StatusNotifierWatcher` via `gdbus`; `bar_tray` controls whether the
+  tray area appears in the bar.
+- Waybar, swaync and `swayosd` are disabled on `leo`. amane draws the bar and
+  notification panel and its glass OSD reacts to PipeWire volume changes and
+  `brightnessctl`/battery/Bluetooth events.
 
 ## Upstream references
 

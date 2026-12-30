@@ -3,14 +3,33 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  makeWrapper,
+  wayland,
+  vulkan-loader,
+  libxkbcommon,
+  libx11,
+  libxcb,
+  fontconfig,
+  icu,
 }:
+let
+  # Loaded dynamically at runtime via dlopen rather than listed as DT_NEEDED.
+  loadedLibraries = [
+    wayland
+    vulkan-loader
+    libxkbcommon
+    libx11
+    libxcb
+    fontconfig
+    icu
+  ];
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "maia";
   version = "0.8.1";
 
-  # Upstream ships a static-enough Linux release: only libc/libm at runtime.
-  # There is no upstream Nix package or flake, so package that release instead
-  # of rebuilding the whole Rust workspace on every profile switch.
+  # Package the official prebuilt release instead of rebuilding the whole Rust
+  # workspace on every profile switch.
   src = fetchurl {
     url = "https://github.com/yappologistic/Maia/releases/download/v${finalAttrs.version}/maia-${finalAttrs.version}-linux-x86_64.tar.gz";
     hash = "sha256-Y5XWBYXL6c+Slv8p6KWcJghQcqQ90isRB1qG6ZJXonw=";
@@ -18,8 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "maia-${finalAttrs.version}-linux-x86_64";
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    makeWrapper
+  ];
   buildInputs = [ stdenv.cc.cc.lib ];
+  runtimeDependencies = loadedLibraries;
 
   dontBuild = true;
   dontConfigure = true;
@@ -41,6 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
       "$out/share/licenses/maia/THIRD-PARTY-NOTICES.txt"
 
     runHook postInstall
+  '';
+
+  postFixup = ''
+    wrapProgram "$out/bin/maia" \
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath loadedLibraries}
   '';
 
   meta = {

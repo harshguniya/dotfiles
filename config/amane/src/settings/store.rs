@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use amane::Service;
 
 // every setting and the value it has until changed
-const DEFAULTS: [(&str, &str); 79] = [
+const DEFAULTS: [(&str, &str); 87] = [
     // appearance
     ("blur_strength", "1"),
     ("reduce_transparency", "false"),
@@ -26,6 +26,7 @@ const DEFAULTS: [(&str, &str); 79] = [
     ("workspace_style", "numbers"),
     ("bar_logo", "true"),
     ("bar_active_window", "true"),
+    ("bar_global_menu", "true"),
     ("bar_workspaces", "true"),
     ("bar_workspace_name", "false"),
     ("bar_notch", "true"),
@@ -68,7 +69,7 @@ const DEFAULTS: [(&str, &str); 79] = [
     ("animation_speed", "1"),
     ("reduce_motion", "false"),
     // floating widgets
-    ("floating_visibility", "desktop"),
+    ("floating_visibility", "hidden"),
     ("floating_scale", "1"),
     ("floating_opacity", "1"),
     ("floating_lock_placement", "false"),
@@ -95,6 +96,14 @@ const DEFAULTS: [(&str, &str); 79] = [
     ("integration_spotify", "false"),
     ("integration_btop", "false"),
     ("integration_cava", "false"),
+    // dock, osd, desktop icons, and lock extras
+    ("dock_enabled", "true"),
+    ("dock_auto_hide", "true"),
+    ("dock_size", "48"),
+    ("dock_pinned", "ghostty,google-chrome,maia,zed,obsidian,spotify"),
+    ("osd_enabled", "true"),
+    ("desktop_icons_enabled", "true"),
+    ("lock_clock_style", "classic"),
 ];
 
 /*

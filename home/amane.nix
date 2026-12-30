@@ -33,6 +33,9 @@ let
     libnotify # notify-send, for pomodoro, recorder and USB device alerts
     pipewire # pw-play, for pomodoro chimes
     dconf # GTK theme switching
+    hyprsunset # Night Shift warm color temperature toggle
+    mpvpaper # video / live wallpaper playback
+    playerctl # media key bindings
   ];
 
   # Everything below is gated on this one predicate: the module is enabled
@@ -80,8 +83,8 @@ myLib.mkHomeModule {
 
     # config/hypr/autostart.lua reads this and spawns `amane run`. The flag is
     # opt-in because amane draws its own bar and notification daemon, and those
-    # collide with waybar and swaync. swayosd is intentionally kept: keybinds
-    # call swayosd-client for the volume/brightness OSD, which amane lacks.
+    # collide with waybar and swaync. amane's own glass OSD handles volume,
+    # brightness, battery and Bluetooth feedback, so swayosd is disabled.
     home.sessionVariables = lib.optionalAttrs autostarting {
       AMANE_AUTOSTART = "1";
     };

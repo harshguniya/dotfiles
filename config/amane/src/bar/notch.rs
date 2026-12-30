@@ -13,18 +13,18 @@ use crate::overlay::{Overlay, utility::Page};
 use crate::pomodoro;
 use crate::recorder;
 use crate::theme::Theme;
+use crate::timers;
+use crate::toggles;
 
-// lickintosh notch geometry
-const HEIGHT: f32 = 26.0;
-const IDLE_WIDTH: f32 = 122.0;
-const MEDIA_IDLE_WIDTH: f32 = 160.0;
-const MAX_PEEK_WIDTH: f32 = 280.0;
+// true macOS compact activity pill geometry
+const IDLE_WIDTH: f32 = 116.0;
+const MEDIA_IDLE_WIDTH: f32 = 152.0;
+const MAX_PEEK_WIDTH: f32 = 276.0;
 
 const DURATION: u64 = 340;
 const WAVE_BARS: [f32; 4] = [2.4, 3.1, 2.0, 2.8];
 
-const NOTCH_BG: Color = Color::rgb(0x0a, 0x0a, 0x0a);
-const NOTCH_BORDER: Color = Color::rgba(0xff, 0xff, 0xff, 24);
+const NOTCH_BG: Color = Color::rgb(0x00, 0x00, 0x00);
 const NOTCH_TEXT: Color = Color::WHITE;
 const NOTCH_MUTED: Color = Color::rgba(0xff, 0xff, 0xff, 165);
 
@@ -34,7 +34,11 @@ const MEDIA_ICON: &str = "󰎈";
 #[derive(Clone, PartialEq)]
 enum Kind {
     Recording(String),
+    Countdown(String),
+    Stopwatch(String),
     Timer(String),
+    GameMode,
+    Alarm(String),
     Media { label: String, playing: bool, art: String },
     Idle,
 }
@@ -49,7 +53,14 @@ thread_local! {
 pub fn view(theme: &Theme, max_width: f32) -> Rectangle {
     let kind = current_kind();
     let hovered = HOVERED.get();
-    let peek = hovered && !matches!(kind, Kind::Idle);
+
+    // Don't draw a dead black block on the menu bar when nothing is active;
+    // only appear for media, recording, timer, stopwatch, alarm, or Game Mode.
+    if matches!(kind, Kind::Idle) {
+        return Rectangle::new().width(1.0).height(1.0);
+    }
+
+    let peek = hovered;
 
     let limit = max_width.min(MAX_PEEK_WIDTH).max(IDLE_WIDTH);
 
@@ -58,9 +69,22 @@ pub fn view(theme: &Theme, max_width: f32) -> Rectangle {
             let text_w = pill::text_width(time, 12.0);
             (10.0 + 10.0 + 7.0 + text_w + 14.0).clamp(108.0, limit)
         }
+        Kind::Countdown(time) => {
+            let text_w = pill::text_width(time, 12.0);
+            (10.0 + 12.0 + 7.0 + text_w + 14.0).clamp(112.0, limit)
+        }
+        Kind::Stopwatch(time) => {
+            let text_w = pill::text_width(time, 12.0);
+            (10.0 + 12.0 + 7.0 + text_w + 14.0).clamp(112.0, limit)
+        }
         Kind::Timer(time) => {
             let text_w = pill::text_width(time, 12.0);
             (10.0 + 12.0 + 7.0 + text_w + 14.0).clamp(112.0, limit)
+        }
+        Kind::GameMode => 142.0_f32.min(limit),
+        Kind::Alarm(hm) => {
+            let text_w = pill::text_width(hm, 12.0);
+            (10.0 + 14.0 + 7.0 + text_w + 14.0).clamp(108.0, limit)
         }
         Kind::Media { label, .. } => {
             if peek {
@@ -87,7 +111,11 @@ pub fn view(theme: &Theme, max_width: f32) -> Rectangle {
 
     let body = match &kind {
         Kind::Recording(time) => recording_content(time, theme),
+        Kind::Countdown(time) => badge_content("󰔛", time, theme.accent),
+        Kind::Stopwatch(time) => badge_content("󰅐", time, theme.success),
         Kind::Timer(time) => timer_content(time, theme),
+        Kind::GameMode => badge_content("󰊗", "Game Mode", theme.danger),
+        Kind::Alarm(hm) => badge_content("󰀠", hm, theme.accent),
         Kind::Media { label, playing, art } => {
             media_content(label, *playing, art, peek, width, theme)
         }
@@ -98,15 +126,14 @@ pub fn view(theme: &Theme, max_width: f32) -> Rectangle {
 
     Rectangle::new()
         .width(width)
-        .height(HEIGHT)
+        .height(22.0)
         .radius(Full)
         .fill(NOTCH_BG)
-        .border(1.0, NOTCH_BORDER)
         .shadow(
             Shadow::drop(Color::BLACK)
                 .opacity(0.28)
-                .blur(8.0)
-                .offset(0.0, 2.0),
+                .blur(6.0)
+                .offset(0.0, 1.0),
         )
         .clip()
         .cursor(Pointer)
@@ -127,8 +154,24 @@ fn current_kind() -> Kind {
         return Kind::Recording(time);
     }
 
+    if let Some(time) = timers::countdown_status() {
+        return Kind::Countdown(time);
+    }
+
+    if let Some(time) = timers::stopwatch_status() {
+        return Kind::Stopwatch(time);
+    }
+
     if let Some(time) = pomodoro::status() {
         return Kind::Timer(time);
+    }
+
+    if toggles::Toggles::read().game_mode {
+        return Kind::GameMode;
+    }
+
+    if let Some(hm) = timers::alarm_status() {
+        return Kind::Alarm(hm);
     }
 
     let media = Media::read();
@@ -160,10 +203,30 @@ fn handle_click(button: Button, kind: &Kind) {
 
     match kind {
         Kind::Recording(_) => Overlay::toggle_utility_page(Page::Record),
+        Kind::Countdown(_) => timers::clear_countdown(),
+        Kind::Stopwatch(_) => timers::toggle_stopwatch(),
         Kind::Timer(_) => pomodoro::toggle(),
+        Kind::GameMode => toggles::toggle_game_mode(),
+        Kind::Alarm(_) => timers::set_alarm("off"),
         Kind::Media { .. } => Media::play_pause(),
         Kind::Idle => Overlay::toggle_control_center(),
     }
+}
+
+fn badge_content(icon: &str, text: &str, color: Color) -> Row {
+    let glyph = Text::new(icon)
+        .size(12.0)
+        .font(fonts::NERD)
+        .tight()
+        .color(color);
+
+    let label = Text::new(text)
+        .size(12.0)
+        .font(fonts::BODY)
+        .weight(Weight::Medium)
+        .color(NOTCH_TEXT);
+
+    Row::new(children![glyph, label]).gap(7.0).align(Center)
 }
 
 fn recording_content(time: &str, theme: &Theme) -> Row {
@@ -319,15 +382,12 @@ fn equalizer(playing: bool, theme: &Theme) -> Row {
 }
 
 fn idle_content(hovered: bool, theme: &Theme) -> Row {
-    let color = if hovered { theme.accent } else { NOTCH_MUTED };
-
-    let dot = Rectangle::new()
-        .width(5.0)
-        .height(5.0)
-        .radius(Full)
-        .fill(color);
-
     if hovered {
+        let dot = Rectangle::new()
+            .width(5.0)
+            .height(5.0)
+            .radius(Full)
+            .fill(theme.accent);
         let label = Text::new("Control Center")
             .size(10.5)
             .font(fonts::BODY)
@@ -336,6 +396,7 @@ fn idle_content(hovered: bool, theme: &Theme) -> Row {
 
         Row::new(children![dot, label]).gap(6.0).align(Center)
     } else {
-        Row::new(children![dot]).align(Center)
+        // Clean pure-black MacBook notch with no distracting indicator when idle
+        Row::new(children![Rectangle::new().width(1.0).height(1.0)]).align(Center)
     }
 }
