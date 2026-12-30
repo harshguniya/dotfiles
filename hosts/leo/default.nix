@@ -11,6 +11,7 @@
     ./disko.nix
     inputs.disko.nixosModules.disko
     ../../modules
+    inputs.ncro.nixosModules.ncro
   ];
 
   # Bootloader.
